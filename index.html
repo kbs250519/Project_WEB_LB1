@@ -4,132 +4,68 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#ead0c3">
-  <title>Святковий квест для мамулі</title>
+  <title>Великий день народження для мами</title>
   <style>
-    :root { --ink:#46383a; --rose:#a95f68; --rose-dark:#7e4149; --gold:#c69b63; --cream:#fffaf5; }
-    * { box-sizing:border-box; }
-    body {
-      min-height:100vh; margin:0; overflow:hidden; display:grid; place-items:center;
-      color:var(--ink); font-family:Georgia,"Times New Roman",serif;
-      background:radial-gradient(circle at 12% 18%,rgba(255,255,255,.9) 0 3%,transparent 18%),radial-gradient(circle at 88% 82%,rgba(255,255,255,.55) 0 4%,transparent 22%),linear-gradient(145deg,#dcb8b7 0%,#ead0c3 48%,#bfcac0 100%);
-    }
-    .glow { position:fixed; width:40vw; height:40vw; border:1px solid rgba(255,255,255,.45); border-radius:50%; pointer-events:none; }
-    .glow-one { top:-24vw; left:-12vw; }.glow-two { right:-18vw; bottom:-26vw; }
-    .scene { perspective:1400px; z-index:5; padding:18px; }
-    .card {
-      width:min(400px,calc(100vw - 36px)); height:min(650px,calc(100vh - 36px)); position:relative;
-      transform-style:preserve-3d; transition:transform 1s cubic-bezier(.2,.75,.25,1);
-      -webkit-tap-highlight-color:transparent;
-    }
-    .card.is-open { transform:rotateY(-180deg); }
-    .card-face {
-      position:absolute; inset:0; overflow:hidden; backface-visibility:hidden;
-      border:1px solid rgba(126,65,73,.18); border-radius:30px;
-      background:rgba(255,250,245,.96); box-shadow:0 28px 70px rgba(75,55,55,.22); text-align:center;
-    }
-    .card-face::before,.card-face::after { content:""; position:absolute; width:130px; height:130px; border:1px solid rgba(198,155,99,.42); border-radius:50%; }
-    .card-face::before { top:-82px; left:-72px; }.card-face::after { right:-72px; bottom:-82px; }
-    .card-front,.card-back { display:flex; flex-direction:column; align-items:center; }
-    .card-front { justify-content:center; padding:42px 34px; background:linear-gradient(180deg,rgba(255,255,255,.74),rgba(255,250,245,.94)); cursor:pointer; }
-    .flower { width:116px; height:116px; margin-bottom:22px; display:grid; place-items:center; border:1px solid rgba(169,95,104,.22); border-radius:50%; font-size:68px; animation:breathe 3s ease-in-out infinite; }
-    .eyebrow { margin:0 0 12px; color:var(--gold); font-family:Arial,sans-serif; font-size:12px; font-weight:700; letter-spacing:4px; text-transform:uppercase; }
-    h1 { margin:0; color:var(--rose-dark); font-size:clamp(35px,10vw,50px); line-height:.98; font-weight:500; }
-    .subtitle { max-width:280px; margin:18px 0 0; color:#77696a; font-size:17px; line-height:1.5; }
-    .open-hint { position:absolute; bottom:28px; color:var(--rose); font-family:Arial,sans-serif; font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; animation:blink 2.2s ease-in-out infinite; }
-    .card-back { transform:rotateY(180deg); justify-content:flex-start; padding:34px 28px 26px; }
-    .quest-progress { width:100%; display:flex; justify-content:center; gap:8px; margin-bottom:18px; }
-    .dot { width:9px; height:9px; border:1px solid var(--rose); border-radius:50%; transition:.3s; }
-    .dot.active { background:var(--rose); transform:scale(1.25); }.dot.done { background:var(--gold); border-color:var(--gold); }
-    .quest-step { display:none; width:100%; height:100%; flex-direction:column; align-items:center; justify-content:space-between; }
-    .quest-step.active { display:flex; }
-    .ornament { color:var(--gold); font-size:25px; letter-spacing:8px; }
-    .quest-step h2 { margin:10px 0 8px; color:var(--rose-dark); font-size:29px; line-height:1.1; font-weight:500; }
-    .question { margin:0; min-height:52px; font-size:16px; line-height:1.5; }
-    .answers { width:100%; display:grid; gap:10px; }
-    .answer,.main-btn {
-      width:100%; border:1px solid rgba(169,95,104,.28); border-radius:999px; padding:12px 14px;
-      color:var(--ink); background:white; font-family:Arial,sans-serif; font-size:14px; cursor:pointer; transition:.25s;
-    }
-    .answer:hover,.answer.selected { color:white; background:var(--rose); border-color:var(--rose); }
-    .main-btn { margin-top:14px; border:0; color:white; background:var(--rose); font-weight:700; box-shadow:0 10px 20px rgba(169,95,104,.2); }
-    .feedback { min-height:20px; margin:10px 0 0; color:var(--rose-dark); font-size:13px; font-weight:700; }
-    .final-icon { font-size:58px; margin:8px 0; }.final-message { margin:0; font-size:16px; line-height:1.55; }
-    .signature { margin:6px 0; color:var(--rose); font-size:20px; font-style:italic; }
-    canvas { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:20; }
-    @keyframes breathe { 0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.06) rotate(2deg)} }
-    @keyframes blink { 0%,100%{opacity:.42}50%{opacity:1} }
-    @media(max-height:650px){.card{height:calc(100vh - 24px)}.card-back{padding:24px 24px 18px}.flower{width:96px;height:96px;font-size:58px}.quest-step h2{font-size:25px}.question{font-size:15px}}
+    :root{--ink:#46383a;--rose:#a95f68;--rose-dark:#7e4149;--gold:#c69b63;--cream:#fffaf5}
+    *{box-sizing:border-box}
+    body{min-height:100vh;margin:0;overflow:hidden;display:grid;place-items:center;color:var(--ink);font-family:Georgia,"Times New Roman",serif;background:radial-gradient(circle at 12% 18%,rgba(255,255,255,.95) 0 3%,transparent 18%),radial-gradient(circle at 88% 82%,rgba(255,255,255,.55) 0 4%,transparent 22%),linear-gradient(145deg,#dcb8b7 0%,#ead0c3 48%,#bfcac0 100%)}
+    .glow{position:fixed;width:40vw;height:40vw;border:1px solid rgba(255,255,255,.45);border-radius:50%;pointer-events:none}.glow-one{top:-24vw;left:-12vw}.glow-two{right:-18vw;bottom:-26vw}
+    .floating-word{position:fixed;z-index:2;color:rgba(126,65,73,.14);font-size:18px;animation:floatWord 12s linear infinite;pointer-events:none}
+    .floating-word:nth-of-type(1){left:8%;top:75%;animation-delay:-2s}.floating-word:nth-of-type(2){right:9%;top:18%;animation-delay:-7s}.floating-word:nth-of-type(3){left:14%;top:12%;animation-delay:-4s}
+    .scene{perspective:1400px;z-index:5;padding:18px}
+    .card{width:min(420px,calc(100vw - 36px));height:min(670px,calc(100vh - 36px));position:relative;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.2,.75,.25,1)}
+    .card.is-open{transform:rotateY(-180deg)}
+    .card-face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;border:1px solid rgba(126,65,73,.18);border-radius:30px;background:rgba(255,250,245,.96);box-shadow:0 28px 70px rgba(75,55,55,.22);text-align:center}
+    .card-face::before,.card-face::after{content:"";position:absolute;width:130px;height:130px;border:1px solid rgba(198,155,99,.42);border-radius:50%}.card-face::before{top:-82px;left:-72px}.card-face::after{right:-72px;bottom:-82px}
+    .card-front,.card-back{display:flex;flex-direction:column;align-items:center}.card-front{justify-content:center;padding:42px 34px;background:linear-gradient(180deg,rgba(255,255,255,.74),rgba(255,250,245,.94));cursor:pointer}
+    .flower{width:116px;height:116px;margin-bottom:22px;display:grid;place-items:center;border:1px solid rgba(169,95,104,.22);border-radius:50%;font-size:68px;filter:drop-shadow(0 12px 12px rgba(126,65,73,.12));animation:breathe 3s ease-in-out infinite}
+    .eyebrow{margin:0 0 12px;color:var(--gold);font-family:Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:4px;text-transform:uppercase}
+    h1{margin:0;color:var(--rose-dark);font-size:clamp(35px,10vw,50px);line-height:.98;font-weight:500}.subtitle{max-width:290px;margin:18px 0 0;color:#77696a;font-size:17px;line-height:1.5}
+    .open-hint{position:absolute;bottom:28px;color:var(--rose);font-family:Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;animation:blink 2.2s ease-in-out infinite}
+    .card-back{transform:rotateY(180deg);justify-content:flex-start;padding:26px 24px 22px}.quest-progress{width:100%;display:flex;justify-content:center;gap:7px;margin-bottom:12px}
+    .dot{width:9px;height:9px;border:1px solid var(--rose);border-radius:50%;transition:.35s}.dot.active{background:var(--rose);transform:scale(1.35)}.dot.done{background:var(--gold);border-color:var(--gold)}
+    .quest-step{display:none;width:100%;height:100%;flex-direction:column;align-items:center;justify-content:space-between;animation:stepIn .55s ease}.quest-step.active{display:flex}
+    .ornament{color:var(--gold);font-size:23px;letter-spacing:8px}.quest-step h2{margin:8px 0 6px;color:var(--rose-dark);font-size:27px;line-height:1.05;font-weight:500}.question{margin:0;min-height:48px;font-size:15px;line-height:1.45}
+    .answers{width:100%;display:grid;gap:8px}.answer,.main-btn{width:100%;border:1px solid rgba(169,95,104,.28);border-radius:999px;padding:11px 12px;color:var(--ink);background:white;font-family:Arial,sans-serif;font-size:13px;cursor:pointer;transition:.25s}
+    .answer:hover,.answer.selected{color:white;background:var(--rose);border-color:var(--rose);transform:translateY(-1px)}.main-btn{margin-top:10px;border:0;color:white;background:var(--rose);font-weight:700;box-shadow:0 10px 20px rgba(169,95,104,.2)}
+    .feedback{min-height:18px;margin:7px 0 0;color:var(--rose-dark);font-size:12px;font-weight:700}.memory-grid{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .memory{aspect-ratio:1;border:0;border-radius:16px;background:#fff;color:transparent;font-size:24px;cursor:pointer;box-shadow:0 5px 15px rgba(126,65,73,.12);transition:.45s}.memory.revealed{background:var(--rose);color:white;transform:rotateY(180deg)}.memory.matched{background:var(--gold);color:white;transform:scale(.88)}
+    .heart-rain{position:relative;width:100%;height:82px;overflow:hidden;border:1px solid rgba(169,95,104,.12);border-radius:18px}.catch-heart{position:absolute;top:-35px;border:0;background:none;font-size:26px;cursor:pointer;animation:heartFall 3.2s linear forwards}
+    .counter{font-family:Arial,sans-serif;font-size:13px;font-weight:700;color:var(--rose)}.final-icon{font-size:52px;margin:4px 0;animation:bounce 1.5s infinite}.final-message{margin:0;font-size:15px;line-height:1.5}.signature{margin:5px 0;color:var(--rose);font-size:19px;font-style:italic}
+    canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+    @keyframes breathe{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.06) rotate(2deg)}}@keyframes blink{0%,100%{opacity:.42}50%{opacity:1}}@keyframes stepIn{from{opacity:0;transform:translateX(35px) scale(.96)}to{opacity:1;transform:none}}@keyframes bounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-12px) scale(1.08)}}@keyframes heartFall{to{top:100px;transform:rotate(180deg)}}@keyframes floatWord{0%{transform:translateY(30px) rotate(-4deg);opacity:0}20%,80%{opacity:1}100%{transform:translateY(-220px) rotate(8deg);opacity:0}}
+    @media(max-height:650px){.card{height:calc(100vh - 24px)}.card-back{padding:20px 20px 16px}.flower{width:96px;height:96px;font-size:58px}.quest-step h2{font-size:24px}.question{font-size:14px}}
   </style>
 </head>
 <body>
-  <div class="glow glow-one"></div><div class="glow glow-two"></div><canvas id="confetti"></canvas>
-  <main class="scene" aria-label="Святковий квест для мами">
+  <div class="glow glow-one"></div><div class="glow glow-two"></div><div class="floating-word">Любов</div><div class="floating-word">Тепло</div><div class="floating-word">Радість</div><canvas id="confetti"></canvas>
+  <main class="scene" aria-label="Великий святковий квест для мами">
     <article class="card" id="card">
-      <section class="card-face card-front" id="cover" role="button" tabindex="0" aria-label="Відкрити святковий квест">
-        <div class="flower" aria-hidden="true">🌸</div>
-        <p class="eyebrow">Святковий квест</p>
-        <h1>Моя мамуля</h1>
-        <p class="subtitle">У мене для тебе є три маленькі завдання і особливе привітання</p>
-        <div class="open-hint">натисни, щоб почати</div>
-      </section>
+      <section class="card-face card-front" id="cover" role="button" tabindex="0" aria-label="Відкрити святковий квест"><div class="flower" aria-hidden="true">🌸</div><p class="eyebrow">Секретний квест</p><h1>Моя мамуля</h1><p class="subtitle">Попереду — п’ять веселих випробувань і головний сюрприз від твого сина</p><div class="open-hint">натисни, щоб почати</div></section>
       <section class="card-face card-back">
-        <div class="quest-progress" aria-label="Прогрес квесту">
-          <span class="dot active"></span><span class="dot"></span><span class="dot"></span>
-        </div>
-        <div class="quest-step active" data-step="0">
-          <div><div class="ornament">✦ ❀ ✦</div><h2>Перше завдання</h2><p class="question">Хто завжди знайде теплі слова та обійме у найважчий момент?</p></div>
-          <div class="answers" data-correct="Найкраща мама"><button class="answer">Найкраща мама</button><button class="answer">Телефон</button><button class="answer">Калькулятор</button></div>
-          <p class="feedback"></p>
-        </div>
-        <div class="quest-step" data-step="1">
-          <div><div class="ornament">✦ ❀ ✦</div><h2>Друге завдання</h2><p class="question">Хто зробив цей квест спеціально для своєї мамулі?</p></div>
-          <div class="answers" data-correct="Її син"><button class="answer">Її син</button><button class="answer">Її сусідка</button><button class="answer">Магічний дракон</button></div>
-          <p class="feedback"></p>
-        </div>
-        <div class="quest-step" data-step="2">
-          <div><div class="ornament">✦ ❀ ✦</div><h2>Останнє завдання</h2><p class="question">Що мама заслуговує отримувати щодня?</p></div>
-          <div class="answers" data-correct="Любов і теплі обійми"><button class="answer">Тільки сіру погоду</button><button class="answer">Любов і теплі обійми</button><button class="answer">Нудні нагадування</button></div>
-          <p class="feedback"></p>
-        </div>
-        <div class="quest-step" data-step="3">
-          <div><div class="ornament">✦ ❀ ✦</div><div class="final-icon">🎁</div><h2>З Днем народження!</h2><p class="final-message">Дорога мамулю, дякую тобі за доброту, турботу і підтримку. Бажаю міцного здоров’я, спокою, світлих днів і щастя у кожній дрібничці.</p></div>
-          <p class="signature">Твій син обіймає тебе ❤️</p>
-          <button class="main-btn" id="celebrate">Запустити святковий сюрприз 🎉</button>
-        </div>
+        <div class="quest-progress" id="progress"></div>
+        <div class="quest-step active" data-step="0"><div><div class="ornament">✦ ❀ ✦</div><h2>1. Тепле запитання</h2><p class="question">Хто завжди знає, як підтримати і обійняти вчасно?</p></div><div class="answers" data-correct="Найкраща мама"><button class="answer">Найкраща мама</button><button class="answer">Телефон</button><button class="answer">Калькулятор</button></div><p class="feedback"></p></div>
+        <div class="quest-step" data-step="1"><div><div class="ornament">✦ ❀ ✦</div><h2>2. Знайди пари</h2><p class="question">Відкрий однакові сердечка за найменшу кількість ходів.</p></div><div class="memory-grid" id="memory"></div><p class="feedback" id="memoryFeedback">Знайди всі 3 пари 💗</p></div>
+        <div class="quest-step" data-step="2"><div><div class="ornament">✦ ❀ ✦</div><h2>3. Сердечна метеорологія</h2><p class="question">Упіймай 5 сердець із цього теплого дощику.</p></div><div class="heart-rain" id="heartRain"></div><p class="counter" id="heartCounter">Спіймано: 0/5</p><p class="feedback"></p></div>
+        <div class="quest-step" data-step="3"><div><div class="ornament">✦ ❀ ✦</div><h2>4. Обери рецепт щастя</h2><p class="question">Яка суміш робить звичайний день особливим?</p></div><div class="answers" data-correct="Посмішка, любов і обійми"><button class="answer">Багато скриньок</button><button class="answer">Посмішка, любов і обійми</button><button class="answer">Сумніший будильник</button></div><p class="feedback"></p></div>
+        <div class="quest-step" data-step="4"><div><div class="ornament">✦ ❀ ✦</div><h2>5. Секретний сейф</h2><p class="question">Хто є автором цього великого сюрпризу?</p></div><div class="answers" data-correct="Твій син"><button class="answer">Твій син</button><button class="answer">Веселий кіт</button><button class="answer">Поштовий голуб</button></div><p class="feedback"></p></div>
+        <div class="quest-step" data-step="5"><div><div class="ornament">✦ ❀ ✦</div><div class="final-icon">🎁</div><h2>З Днем народження!</h2><p class="final-message">Дорога мамулю, ти — наша теплість, турбота і надійне сонечко. Дякую за все, що ти робиш. Бажаю міцного здоров’я, спокою, радості і здійснення найзаповітнішого!</p></div><p class="signature">Твій син обіймає тебе ❤️</p><button class="main-btn" id="celebrate">Запустити фінальний фейєрверк 🎆</button></div>
       </section>
     </article>
   </main>
   <script>
-    const card=document.getElementById("card"),cover=document.getElementById("cover"),canvas=document.getElementById("confetti"),ctx=canvas.getContext("2d");
-    let particles=[],current=0;
+    const card=document.getElementById("card"),cover=document.getElementById("cover"),canvas=document.getElementById("confetti"),ctx=canvas.getContext("2d");let particles=[],current=0;
     function resizeCanvas(){const scale=window.devicePixelRatio||1;canvas.width=innerWidth*scale;canvas.height=innerHeight*scale;ctx.setTransform(scale,0,0,scale,0,0)}resizeCanvas();
-    function confetti(count=160){const colors=["#a95f68","#c69b63","#fffaf5","#bfcac0","#e7aab1"];for(let i=0;i<count;i++){particles.push({x:innerWidth/2,y:innerHeight/2,size:Math.random()*7+3,dx:(Math.random()-.5)*17,dy:(Math.random()-.75)*16,color:colors[Math.floor(Math.random()*colors.length)],rotation:Math.random()*Math.PI,spin:(Math.random()-.5)*.2})}}
-    function animate(){ctx.clearRect(0,0,innerWidth,innerHeight);particles.forEach((p,i)=>{p.x+=p.dx;p.y+=p.dy;p.dy+=.28;p.dx*=.985;p.rotation+=p.spin;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rotation);ctx.fillStyle=p.color;ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*.55);ctx.restore();if(p.y>innerHeight+30)particles.splice(i,1)});requestAnimationFrame(animate)}animate();
-    function openQuest(){if(!card.classList.contains("is-open")){card.classList.add("is-open");confetti(130)}}
-    cover.addEventListener("click",openQuest);cover.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openQuest()}});
-    document.querySelectorAll(".answers").forEach(group=>{
-      group.querySelectorAll(".answer").forEach(button=>{
-        button.addEventListener("click",()=>{
-          const step=button.closest(".quest-step"),feedback=step.querySelector(".feedback");
-          step.querySelectorAll(".answer").forEach(b=>b.classList.remove("selected"));
-          button.classList.add("selected");
-          if(button.textContent.trim()===group.dataset.correct){
-            feedback.textContent="Правильно! Завдання виконано ✨";
-            confetti(70);
-            setTimeout(()=>{
-              step.classList.remove("active");
-              current++;
-              const next=document.querySelector(`[data-step="${current}"]`);
-              if(next)next.classList.add("active");
-              document.querySelectorAll(".dot").forEach((dot,i)=>{dot.classList.toggle("done",i<current);dot.classList.toggle("active",i===current)});
-              if(current===3){document.querySelectorAll(".dot").forEach(dot=>dot.classList.add("done"));confetti(180)}
-            },650);
-          }else{feedback.textContent="Спробуй ще раз — ти точно знаєш правильну відповідь 💗"}
-        });
-      });
-    });
-    document.getElementById("celebrate").addEventListener("click",()=>confetti(260));
-    window.addEventListener("resize",resizeCanvas);
+    function confetti(count=160){const colors=["#a95f68","#c69b63","#fffaf5","#bfcac0","#e7aab1","#ff8fab"];for(let i=0;i<count;i++){particles.push({x:innerWidth/2,y:innerHeight/2,size:Math.random()*7+3,dx:(Math.random()-.5)*18,dy:(Math.random()-.75)*17,color:colors[Math.floor(Math.random()*colors.length)],rotation:Math.random()*Math.PI,spin:(Math.random()-.5)*.2,shape:Math.random()>.6?"heart":"rect"})}}
+    function animate(){ctx.clearRect(0,0,innerWidth,innerHeight);particles.forEach((p,i)=>{p.x+=p.dx;p.y+=p.dy;p.dy+=.28;p.dx*=.985;p.rotation+=p.spin;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rotation);ctx.fillStyle=p.color;if(p.shape==="heart"){ctx.font="18px serif";ctx.fillText("♥",0,0)}else{ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*.55)}ctx.restore();if(p.y>innerHeight+30)particles.splice(i,1)});requestAnimationFrame(animate)}animate();
+    function openQuest(){if(!card.classList.contains("is-open")){card.classList.add("is-open");confetti(180)}}cover.addEventListener("click",openQuest);cover.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openQuest()}});
+    const progress=document.getElementById("progress");for(let i=0;i<6;i++){const dot=document.createElement("span");dot.className="dot"+(i===0?" active":"");progress.appendChild(dot)}
+    function goNext(step){step.classList.remove("active");current++;const next=document.querySelector(`[data-step="${current}"]`);if(next)next.classList.add("active");document.querySelectorAll(".dot").forEach((dot,i)=>{dot.classList.toggle("done",i<current);dot.classList.toggle("active",i===current)});confetti(90)}
+    document.querySelectorAll(".answers").forEach(group=>{group.querySelectorAll(".answer").forEach(button=>button.addEventListener("click",()=>{const step=button.closest(".quest-step"),feedback=step.querySelector(".feedback");step.querySelectorAll(".answer").forEach(b=>b.classList.remove("selected"));button.classList.add("selected");if(button.textContent.trim()===group.dataset.correct){feedback.textContent="Правильно! Наступний рівень відкрито ✨";setTimeout(()=>goNext(step),650)}else{feedback.textContent="Спробуй ще раз — ти впораєшся 💗"}}))});
+    const symbols=["🌸","🌸","💗","💗","⭐","⭐"].sort(()=>Math.random()-.5),memory=document.getElementById("memory");let openCards=[],matches=0,locked=false;
+    symbols.forEach(symbol=>{const tile=document.createElement("button");tile.className="memory";tile.textContent=symbol;tile.setAttribute("aria-label","Картка пам'яті");tile.addEventListener("click",()=>{if(locked||tile.classList.contains("revealed"))return;tile.classList.add("revealed");openCards.push(tile);if(openCards.length===2){locked=true;if(openCards[0].textContent===openCards[1].textContent){openCards.forEach(t=>t.classList.add("matched"));matches++;openCards=[];locked=false;confetti(40);document.getElementById("memoryFeedback").textContent=matches===3?"Усі пари знайдено — чудово! ✨":"Знайдено ще одну пару!";if(matches===3)setTimeout(()=>goNext(document.querySelector('[data-step="1"]')),700)}else{setTimeout(()=>{openCards.forEach(t=>t.classList.remove("revealed"));openCards=[];locked=false;document.getElementById("memoryFeedback").textContent="Це не пара — спробуй ще раз 💗"},750)}}});memory.appendChild(tile)});
+    let heartsCaught=0;const heartRain=document.getElementById("heartRain");function spawnHeart(){if(heartsCaught>=5||current!==2)return;const heart=document.createElement("button");heart.className="catch-heart";heart.textContent="❤️";heart.style.left=(8+Math.random()*84)+"%";heart.addEventListener("click",()=>{heartsCaught++;heart.remove();document.getElementById("heartCounter").textContent=`Спіймано: ${heartsCaught}/5`;confetti(25);if(heartsCaught===5){document.querySelector('[data-step="2"] .feedback').textContent="Чудово! Сердечний дощ упіймано ✨";setTimeout(()=>goNext(document.querySelector('[data-step="2"]')),650)}});heartRain.appendChild(heart);setTimeout(()=>heart.remove(),3200)}setInterval(spawnHeart,650);
+    document.getElementById("celebrate").addEventListener("click",()=>{for(let i=0;i<5;i++)setTimeout(()=>confetti(220),i*220)});window.addEventListener("resize",resizeCanvas);
   </script>
 </body>
 </html>
