@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ead0c3">
+  <title>З Днем народження, Марина!</title>
+  <style>
+    :root { --ink:#46383a; --rose:#a95f68; --rose-dark:#7e4149; --cream:#fffaf5; --gold:#c69b63; }
+    * { box-sizing:border-box; }
+    body {
+      min-height:100vh; margin:0; overflow:hidden; display:grid; place-items:center;
+      color:var(--ink); font-family:Georgia,"Times New Roman",serif;
+      background:
+        radial-gradient(circle at 12% 18%,rgba(255,255,255,.95) 0 3%,transparent 18%),
+        radial-gradient(circle at 88% 82%,rgba(255,255,255,.55) 0 4%,transparent 22%),
+        linear-gradient(145deg,#dcb8b7 0%,#ead0c3 48%,#bfcac0 100%);
+    }
+    .glow { position:fixed; width:40vw; height:40vw; border:1px solid rgba(255,255,255,.45); border-radius:50%; pointer-events:none; }
+    .glow-one { top:-24vw; left:-12vw; }
+    .glow-two { right:-18vw; bottom:-26vw; }
+    .scene { perspective:1400px; z-index:5; padding:18px; }
+    .card {
+      width:min(380px,calc(100vw - 36px)); height:min(620px,calc(100vh - 36px)); position:relative;
+      transform-style:preserve-3d; transition:transform 1s cubic-bezier(.2,.75,.25,1); cursor:pointer;
+      -webkit-tap-highlight-color:transparent;
+    }
+    .card.is-open { transform:rotateY(-180deg); }
+    .card-face {
+      position:absolute; inset:0; overflow:hidden; backface-visibility:hidden;
+      border:1px solid rgba(126,65,73,.18); border-radius:30px;
+      background:rgba(255,250,245,.94); box-shadow:0 28px 70px rgba(75,55,55,.22); text-align:center;
+    }
+    .card-face::before,.card-face::after {
+      content:""; position:absolute; width:130px; height:130px;
+      border:1px solid rgba(198,155,99,.42); border-radius:50%;
+    }
+    .card-face::before { top:-82px; left:-72px; }
+    .card-face::after { right:-72px; bottom:-82px; }
+    .card-front,.card-back { display:flex; flex-direction:column; align-items:center; }
+    .card-front {
+      justify-content:center; padding:42px 34px;
+      background:linear-gradient(180deg,rgba(255,255,255,.74),rgba(255,250,245,.94)),
+        repeating-linear-gradient(45deg,rgba(169,95,104,.035) 0 1px,transparent 1px 8px);
+    }
+    .flower {
+      width:116px; height:116px; margin-bottom:22px; display:grid; place-items:center;
+      border:1px solid rgba(169,95,104,.22); border-radius:50%; font-size:68px;
+      filter:drop-shadow(0 12px 12px rgba(126,65,73,.12)); animation:breathe 3s ease-in-out infinite;
+    }
+    .eyebrow { margin:0 0 12px; color:var(--gold); font-family:Arial,sans-serif; font-size:12px; font-weight:700; letter-spacing:4px; text-transform:uppercase; }
+    h1 { margin:0; color:var(--rose-dark); font-size:clamp(35px,10vw,50px); line-height:.98; font-weight:500; }
+    .subtitle { max-width:260px; margin:18px 0 0; color:#77696a; font-size:17px; line-height:1.5; }
+    .open-hint {
+      position:absolute; bottom:28px; color:var(--rose); font-family:Arial,sans-serif;
+      font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; animation:blink 2.2s ease-in-out infinite;
+    }
+    .card-back { transform:rotateY(180deg); justify-content:space-between; padding:46px 34px 34px; }
+    .ornament { color:var(--gold); font-size:28px; letter-spacing:8px; }
+    .card-back h2 { margin:4px 0 0; color:var(--rose-dark); font-size:clamp(28px,8vw,38px); line-height:1.05; font-weight:500; }
+    .message { margin:0; font-size:clamp(15px,4.2vw,18px); line-height:1.75; }
+    .signature { margin:0; color:var(--rose); font-size:22px; font-style:italic; }
+    .wish-btn {
+      border:0; border-radius:999px; padding:15px 22px; color:white; background:var(--rose);
+      box-shadow:0 12px 24px rgba(169,95,104,.24); font-family:Arial,sans-serif;
+      font-size:13px; font-weight:700; letter-spacing:.5px; cursor:pointer; transition:.25s ease;
+    }
+    .wish-btn:hover { background:var(--rose-dark); transform:translateY(-2px); }
+    .secret-text { min-height:22px; margin:-2px 0 4px; color:var(--rose-dark); font-size:14px; font-weight:700; opacity:0; transition:opacity .5s ease; }
+    .secret-text.visible { opacity:1; }
+    canvas { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:20; }
+    @keyframes breathe { 0%,100%{transform:scale(1) rotate(-2deg)} 50%{transform:scale(1.06) rotate(2deg)} }
+    @keyframes blink { 0%,100%{opacity:.42} 50%{opacity:1} }
+    @media (max-height:650px) {
+      .card { height:calc(100vh - 24px); }
+      .card-back { padding-top:32px; }
+      .flower { width:96px; height:96px; font-size:58px; }
+      .message { line-height:1.55; }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow glow-one"></div>
+  <div class="glow glow-two"></div>
+  <canvas id="confetti"></canvas>
+  <main class="scene" aria-label="Вітальна листівка">
+    <article class="card" id="card" role="button" tabindex="0" aria-label="Відкрити листівку">
+      <section class="card-face card-front">
+        <div class="flower" aria-hidden="true">🌸</div>
+        <p class="eyebrow">Для найріднішої</p>
+        <h1>Марина</h1>
+        <p class="subtitle">Для тебе — маленький святковий сюрприз</p>
+        <div class="open-hint">натисни, щоб відкрити</div>
+      </section>
+      <section class="card-face card-back">
+        <div class="ornament" aria-hidden="true">✦ ❀ ✦</div>
+        <h2>З Днем<br>народження!</h2>
+        <p class="message">Нехай цей день принесе тобі тепло, спокій і щирі посмішки. Бажаю міцного здоров’я, світлих днів, виконання бажань і людей поруч, які завжди дарують радість.</p>
+        <p class="signature">Ми дуже тебе любимо ❤️</p>
+        <p class="secret-text" id="secret">Ти — найкраща мама у світі! ✨</p>
+        <button class="wish-btn" id="btn" type="button">Відкрити сюрприз 🎉</button>
+      </section>
+    </article>
+  </main>
+  <script>
+    const card=document.getElementById("card"), btn=document.getElementById("btn"), secret=document.getElementById("secret");
+    const canvas=document.getElementById("confetti"), ctx=canvas.getContext("2d");
+    let particles=[];
+    function resizeCanvas(){ const scale=window.devicePixelRatio||1; canvas.width=innerWidth*scale; canvas.height=innerHeight*scale; ctx.setTransform(scale,0,0,scale,0,0); }
+    resizeCanvas();
+    function createConfetti(count=120){
+      const colors=["#a95f68","#c69b63","#fffaf5","#bfcac0","#e7aab1"];
+      for(let i=0;i<count;i++){particles.push({x:innerWidth/2,y:innerHeight/2,size:Math.random()*6+3,dx:(Math.random()-.5)*16,dy:(Math.random()-.78)*15,color:colors[Math.floor(Math.random()*colors.length)],rotation:Math.random()*Math.PI,spin:(Math.random()-.5)*.2});}
+    }
+    function animateConfetti(){
+      ctx.clearRect(0,0,innerWidth,innerHeight);
+      particles.forEach((p,index)=>{
+        p.x+=p.dx;p.y+=p.dy;p.dy+=.28;p.dx*=.985;p.rotation+=p.spin;
+        ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rotation);ctx.fillStyle=p.color;
+        ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*.55);ctx.restore();
+        if(p.y>innerHeight+30)particles.splice(index,1);
+      });
+      requestAnimationFrame(animateConfetti);
+    }
+    animateConfetti();
+    function openCard(){
+      if(!card.classList.contains("is-open")){
+        card.classList.add("is-open");card.setAttribute("aria-label","Закрити листівку");createConfetti(140);
+      }
+    }
+    card.addEventListener("click",event=>{if(event.target!==btn)openCard();});
+    card.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();openCard();}});
+    btn.addEventListener("click",event=>{event.stopPropagation();secret.classList.add("visible");createConfetti(180);});
+    window.addEventListener("resize",resizeCanvas);
+  </script>
+</body>
+</html>
